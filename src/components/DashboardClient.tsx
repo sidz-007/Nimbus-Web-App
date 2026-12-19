@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { SYSTEM_CONFIG } from "@/lib/config";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import type {
   BillingSummary, Host, NimbusEvent, OsImage, PlacementPolicy, Profile,
   Tenant, VirtualMachine,
@@ -232,10 +234,10 @@ export default function DashboardClient({ initialProfile }: { initialProfile: Pr
         {error && <div className="notice error" style={{ marginTop: 18 }}>{error}</div>}
 
         <section className="grid metric-grid" style={{ marginTop: 27 }}>
-          <MetricCard label={isAdmin ? "Virtual machines" : "Your VMs"} value={totalVms} note={runningVms + " running"} icon={<Server size={15} />} />
-          <MetricCard label="Allocated vCPU" value={isAdmin ? runningVcpu + " / " + (SYSTEM_CONFIG.hostCount * SYSTEM_CONFIG.vcpuPerHost) : runningVcpu} note={isAdmin ? "Across the 4-host pool" : "Currently running"} icon={<Cpu size={15} />} />
-          <MetricCard label="Allocated RAM" value={isAdmin ? runningRam + " / " + (SYSTEM_CONFIG.hostCount * SYSTEM_CONFIG.ramGbPerHost) + " GB" : runningRam + " GB"} note="RAM is not overcommitted" icon={<HardDrive size={15} />} />
-          <MetricCard label={isAdmin ? "Tenant billing" : "Accrued bill"} value={formatMoney(totalBilled)} note="Computed from Running intervals" icon={<CircleDollarSign size={15} />} />
+          <MetricCard label={isAdmin ? "Virtual machines" : "Your VMs"} value={totalVms} note={runningVms + " running"} detail="Current workspace inventory" badge={runningVms + " running"} icon={<Server size={14} />} />
+          <MetricCard label="Allocated vCPU" value={isAdmin ? runningVcpu + " / " + (SYSTEM_CONFIG.hostCount * SYSTEM_CONFIG.vcpuPerHost) : runningVcpu} note={isAdmin ? "Across the 4-host pool" : "Currently running"} detail={isAdmin ? "Shared capacity across tenants" : "Across your active VMs"} badge={isAdmin ? "Pool capacity" : "Running"} icon={<Cpu size={14} />} />
+          <MetricCard label="Allocated RAM" value={isAdmin ? runningRam + " / " + (SYSTEM_CONFIG.hostCount * SYSTEM_CONFIG.ramGbPerHost) + " GB" : runningRam + " GB"} note="RAM is not overcommitted" detail="Measured against host capacity" badge="Within limits" icon={<HardDrive size={14} />} />
+          <MetricCard label={isAdmin ? "Tenant billing" : "Accrued bill"} value={formatMoney(totalBilled)} note="Computed from Running intervals" detail="Measured from the event log" badge="Measured" icon={<CircleDollarSign size={14} />} />
         </section>
 
         {isAdmin && data && (
@@ -266,7 +268,7 @@ export default function DashboardClient({ initialProfile }: { initialProfile: Pr
                   <p className="small-text" style={{ marginBottom: 0 }}>Best-Fit picks the feasible host with the least normalized CPU and RAM left after placement. First-Fit checks hosts in H-01 to H-04 order. Ties are resolved by host ID.</p>
                 </div>
                 <div className="card card-pad">
-                  <div className="row-between"><div><span className="eyebrow">Simulated energy</span><div style={{ fontSize: 24, fontWeight: 750, marginTop: 8 }}>{(data.estimatedKwhSaved ?? 0).toFixed(2)} <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 550 }}>kWh</span></div></div><Activity size={18} color="var(--mint)" /></div>
+                  <div className="row-between"><div><span className="eyebrow">Simulated energy</span><div style={{ fontSize: 24, fontWeight: 750, marginTop: 8 }}>{(data.estimatedKwhSaved ?? 0).toFixed(2)} <span style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 550 }}>kWh</span></div></div><Activity size={18} color="var(--mint)" /></div>
                   <p className="small-text" style={{ marginBottom: 0 }}>Estimate uses {data.hostPowerKw} kW per powered-off host. Current saving rate: {((data.hosts.filter((host) => host.power_state === "off").length) * data.hostPowerKw).toFixed(2)} kWh per hour.</p>
                 </div>
               </div>
@@ -328,7 +330,7 @@ export default function DashboardClient({ initialProfile }: { initialProfile: Pr
             </div>
           </div>
           <div>
-            <div className="section-heading" style={{ marginTop: 0 }}><div><h2>Event log</h2><p>Persistent audit trail for lifecycle, placement, and migrations.</p></div><Clock3 size={16} color="var(--muted)" /></div>
+            <div className="section-heading" style={{ marginTop: 0 }}><div><h2>Event log</h2><p>Persistent audit trail for lifecycle, placement, and migrations.</p></div><Clock3 size={16} color="var(--text-muted)" /></div>
             <div className="card card-pad">
               {!data?.events.length ? <div className="empty">No events recorded yet.</div> : data.events.slice(0, 9).map((event) => (
                 <div className="event-line" key={event.id}>
@@ -378,8 +380,20 @@ export default function DashboardClient({ initialProfile }: { initialProfile: Pr
   );
 }
 
-function MetricCard({ label, value, note, icon }: { label: string; value: string | number; note: string; icon: ReactNode }) {
-  return <div className="card metric-card"><div className="metric-label"><span>{label}</span>{icon}</div><div className="metric-value">{value}</div><div className="metric-note">{note}</div></div>;
+function MetricCard({ label, value, note, detail, badge, icon }: { label: string; value: string | number; note: string; detail: string; badge: string; icon: ReactNode }) {
+  return (
+    <Card className="metric-card @container/card">
+      <CardHeader>
+        <CardDescription>{label}</CardDescription>
+        <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">{value}</CardTitle>
+        <CardAction><Badge variant="outline" className="metric-badge">{icon}{badge}</Badge></CardAction>
+      </CardHeader>
+      <CardFooter className="flex-col items-start">
+        <div className="metric-note">{note}</div>
+        <div className="metric-detail">{detail}</div>
+      </CardFooter>
+    </Card>
+  );
 }
 
 function HostCard({ host, busy, onPower }: { host: Host; busy: boolean; onPower: () => void }) {
