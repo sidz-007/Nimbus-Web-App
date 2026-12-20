@@ -150,14 +150,14 @@ git push -u origin main
 
 ## 7. Important links
 
-- Frontend URL: fill in after deployment.
-- Backend health URL: frontend URL + /health.
-- Public GitHub repository: fill in after pushing from your account.
-- Demo video (2–3 minutes): add the view-enabled link before submitting.
+- Frontend URL: (https://nimbus-web-app-gustavo-creates.vercel.app)
+- Backend health URL: (https://nimbus-web-app-gustavo-creates.vercel.app/health)
+- Public GitHub repository: https://github.com/sidz-007/Nimbus-Web-App.git
+- Demo video (2–3 minutes): https://drive.google.com/file/d/13s2UeIw40GC4rds_Lx7Wy1l9KHgV3XuR/view?usp=sharing
 - Architecture diagram: **public/nimbuslab-architecture.png**.
 
 ## 8. Declaration
 
 **AI tools used:** ChatGPT/Codex assisted with planning and code generation. Update this declaration if other tools are used.
 
-**Individual-work declaration:** submit only if the final work satisfies the course’s individual-work rule and you can explain every part. Add your name, section, roll number, and honest statement before submission.
+I confirm this is my own individual work, done within the 48 hours, that I used only free plans, and that I can explain every part of it.
