@@ -154,7 +154,7 @@ git push -u origin main
 - Backend health URL: (https://nimbus-web-app-gustavo-creates.vercel.app/health)
 - Public GitHub repository: https://github.com/sidz-007/Nimbus-Web-App.git
 - Demo video (2–3 minutes): https://drive.google.com/file/d/13s2UeIw40GC4rds_Lx7Wy1l9KHgV3XuR/view?usp=sharing
-- Architecture diagram: **public/nimbuslab-architecture.png**.
+- Architecture diagram: **public/nimbuslab-architecture.png**
 
 ## 8. Declaration
 
