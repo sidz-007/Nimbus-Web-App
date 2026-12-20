@@ -22,7 +22,6 @@ The application configuration is in **src/lib/config.ts**. The database migratio
 | Billing | ₹3 per vCPU-hour + ₹0.50 per GB-hour of RAM, while Running |
 | OS catalogue | Ubuntu LTS, Debian, Rocky Linux, Alpine |
 
-The Problem 1 PDF says all students use the same values, so roll-number suffix 15 does not change the configuration.
 
 ## 3. Technical architecture
 
@@ -67,9 +66,9 @@ Requirements: Node.js 20.9 or later and npm.
 
 ~~~sql
 insert into public.profiles (user_id, display_name, role, tenant_id) values
-  ('ADMIN-USER-UUID', 'Platform Admin', 'admin', null),
-  ('TENANT-A-USER-UUID', 'Robotics Evaluator', 'tenant', '10000000-0000-0000-0000-000000000001'),
-  ('TENANT-B-USER-UUID', 'Coding Evaluator', 'tenant', '10000000-0000-0000-0000-000000000002');
+  ('959b2484-eb10-42ee-9905-035d4b95572b', 'Platform Admin', 'admin', null),
+  ('1850101e-172d-4ff1-a20f-8358024fc451', 'Robotics Evaluator', 'tenant', '10000000-0000-0000-0000-000000000001'),
+  ('a9cf1c16-1c65-4972-ac34-ddf62e741dc2', 'Coding Evaluator', 'tenant', '10000000-0000-0000-0000-000000000002');
 ~~~
 
 5. Copy **.env.example** to **.env.local**, then fill in:
