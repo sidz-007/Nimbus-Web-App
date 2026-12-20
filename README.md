@@ -80,7 +80,7 @@ ROLL_NO=YOUR_FULL_ROLL_NUMBER
 GIT_COMMIT_SHA=local
 ~~~
 
-ROLL_NO is the full university roll number returned by /health. Keep real values out of GitHub.
+ROLL_NO is the full university roll number returned by /health.
 
 6. From this folder, run:
 
