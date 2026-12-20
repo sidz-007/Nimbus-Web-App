@@ -118,7 +118,7 @@ POST /api/vms accepts name, vcpu, ramGb, imageId, and optional tenantId. Tenant 
 The public health response is shaped as:
 
 ~~~json
-{"roll_no":"YOUR_FULL_ROLL_NUMBER","problem":1,"commit":"abcdef0"}
+{"roll_no":"2500321530115","problem":1,"commit":"abcdef0"}
 ~~~
 
 ### Deploy on the free plans
